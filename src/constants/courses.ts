@@ -50,6 +50,8 @@ export interface Course {
   /** Set times for a shared boat; hides the boat suggestion. */
   departures?: string[];
   duration?: Bilingual;
+  /** Short trip length for lists and cards, e.g. "~2 hrs". */
+  hours?: Bilingual;
   /** Days the trip runs, 0 = Sunday … 6 = Saturday. Other days get a reminder, not a block, since public holidays also count. */
   days?: number[];
   /** Numbered stops shown on both maps. */
@@ -100,12 +102,12 @@ export const courses: Course[] = [
     loop: true,
     pricing: {
       included: 1,
-      extra: 500,
+      extra: 600,
       // No real limit on a join tour; 99 only keeps the guest counter to two digits.
       max: 99,
       open: true,
       label: { en: "Price per person", th: "ราคาต่อคน" },
-      extraValue: { en: "฿500 each", th: "คนละ ฿500" },
+      extraValue: { en: "฿600 each", th: "คนละ ฿600" },
       confirm: {
         en: "Runs daily. The boat leaves once at least 4 guests have booked that time. Groups of more than 15 please book ahead. We confirm the day, boat time and seats in the chat.",
         th: "มีทุกวัน เรือออกเมื่อมีผู้โดยสารรวมอย่างน้อย 4 คนต่อรอบ กลุ่มเกิน 15 คนกรุณาจองล่วงหน้า เราจะยืนยันวัน รอบเรือ และที่นั่งในแชท",
@@ -115,7 +117,7 @@ export const courses: Course[] = [
       en: ["Runs daily, at least 4 guests per boat", "Any group size, groups of more than 15 book ahead", "Board at Wutthakat Pier or Wat Mai Yai Nui", "Wat Nang Chi, about 20 minutes", "Wat Paknam Phasi Charoen, about 20 minutes", "Khlong Bang Luang Floating Market, about 20 minutes", "Talat Phlu Market, about 20 minutes, then back to where you boarded"],
       th: ["มีทุกวัน ขั้นต่ำ 4 คนต่อรอบ", "รับได้ไม่จำกัด กลุ่มเกิน 15 คนจองล่วงหน้า", "ขึ้นเรือที่ท่าเรือวุฒากาศ หรือวัดใหม่ยายนุ้ย", "วัดนางชี ประมาณ 20 นาที", "วัดปากน้ำภาษีเจริญ ประมาณ 20 นาที", "ตลาดน้ำคลองบางหลวง ประมาณ 20 นาที", "ตลาดพลู ประมาณ 20 นาที แล้วกลับที่เดิม"],
     },
-    options: [{ id: "join-tour", price: 500 }],
+    options: [{ id: "join-tour", price: 600 }],
   },
   {
     id: "route-2",
@@ -123,6 +125,7 @@ export const courses: Course[] = [
     title: { en: "Wat Paknam & Artist House", th: "วัดปากน้ำ + บ้านศิลปินคลองบางหลวง" },
     summary: { en: "Wat Paknam · Artist House", th: "วัดปากน้ำ · บ้านศิลปิน" },
     duration: { en: "About 2 hours", th: "ประมาณ 2 ชั่วโมง" },
+    hours: { en: "About 2 hrs", th: "ประมาณ 2 ชม." },
     description: {
       en: "Visit the Great Buddha, then the Artist House on Khlong Bang Luang.",
       th: "แวะไหว้พระใหญ่วัดปากน้ำ แล้วเที่ยวบ้านศิลปินคลองบางหลวง",
@@ -141,6 +144,7 @@ export const courses: Course[] = [
     title: { en: "Wat Arun & Wat Paknam", th: "วัดอรุณ + วัดปากน้ำ" },
     summary: { en: "Wat Paknam · Wat Arun", th: "วัดปากน้ำ · วัดอรุณ" },
     duration: { en: "About 1 hour 40 minutes", th: "ประมาณ 1 ชั่วโมง 40 นาที" },
+    hours: { en: "About 1 hr 40 min", th: "ประมาณ 1 ชม. 40 นาที" },
     description: {
       en: "From the canals to the Chao Phraya River: Wat Paknam and Wat Arun in one trip.",
       th: "จากคลองสู่แม่น้ำเจ้าพระยา ชมวัดปากน้ำและวัดอรุณในทริปเดียว",
@@ -159,6 +163,7 @@ export const courses: Course[] = [
     title: { en: "Wat Arun", th: "วัดอรุณ" },
     summary: { en: "Wat Arun", th: "วัดอรุณ" },
     duration: { en: "About 1 hour", th: "ประมาณ 1 ชั่วโมง" },
+    hours: { en: "About 1 hr", th: "ประมาณ 1 ชม." },
     description: {
       en: "A direct trip along the water to the Temple of Dawn.",
       th: "ล่องเรือตรงสู่วัดอรุณ ริมแม่น้ำเจ้าพระยา",
@@ -174,6 +179,7 @@ export const courses: Course[] = [
     title: { en: "ICONSIAM", th: "ไอคอนสยาม" },
     summary: { en: "ICONSIAM", th: "ไอคอนสยาม" },
     duration: { en: "1 to 1.5 hours (the river lock can cause delays)", th: "1 ชั่วโมง ถึง 1 ชั่วโมง 30 นาที (อาจติดประตูกั้นน้ำ)" },
+    hours: { en: "1 – 1.5 hrs", th: "1 – 1.5 ชม." },
     description: {
       en: "Ride the canals and the Chao Phraya River to ICONSIAM.",
       th: "ล่องคลองและแม่น้ำเจ้าพระยาไปยังไอคอนสยาม",
@@ -189,6 +195,7 @@ export const courses: Course[] = [
     title: { en: "Around Bang Khun Thian Island", th: "เที่ยวรอบเกาะบางขุนเทียน" },
     summary: { en: "Wat Ratchaorasaram · Wat Sai Market", th: "วัดราชโอรส · ตลาดน้ำวัดไทร" },
     duration: { en: "About 2 hours", th: "ประมาณ 2 ชั่วโมง" },
+    hours: { en: "About 2 hrs", th: "ประมาณ 2 ชม." },
     description: {
       en: "A loop through the orchard district, with Wat Ratchaorasaram and the old Wat Sai market shops.",
       th: "ล่องรอบย่านชาวสวน แวะวัดราชโอรสและร้านเก่าแก่ย่านตลาดน้ำวัดไทร",
@@ -217,8 +224,9 @@ export const courses: Course[] = [
     id: "route-7",
     no: 6,
     title: { en: "6-Hour Sai Mu Merit Charter", th: "เหมาทัวร์สายมู 6 ชั่วโมง" },
-    summary: { en: "6 hours · 4 temples and markets", th: "6 ชั่วโมง · วัดและตลาดเก่า" },
+    summary: { en: "4 temples and markets", th: "วัดและตลาดเก่า" },
     duration: { en: "6 hours, starting 8:30 to 9:00", th: "6 ชั่วโมง เริ่ม 8:30 ถึง 9:00 น." },
+    hours: { en: "6 hrs", th: "6 ชม." },
     description: {
       en: "A full merit-making day of canal temples, local food and a 100-year-old market. We can adjust the route to suit you.",
       th: "ทริปไหว้พระเต็มวัน ล่องคลองแวะวัด ทานอาหาร และเดินตลาดเก่า 100 ปี ปรับเส้นทางได้ตามต้องการ",
@@ -261,8 +269,9 @@ export const courses: Course[] = [
     id: "route-8",
     no: 7,
     title: { en: "Khlong Lat Mayom Floating Market", th: "ตลาดน้ำคลองลัดมะยม" },
-    summary: { en: "4 hours · weekends and public holidays", th: "4 ชั่วโมง · เสาร์ อาทิตย์ และวันนักขัตฤกษ์" },
+    summary: { en: "Weekends and public holidays", th: "เสาร์ อาทิตย์ และวันนักขัตฤกษ์" },
     duration: { en: "About 4 hours", th: "ประมาณ 4 ชั่วโมง" },
+    hours: { en: "About 4 hrs", th: "ประมาณ 4 ชม." },
     description: {
       en: "Cruise the old canals to Uncle Niyom's orchid garden, a favourite with overseas visitors, then enjoy Khlong Lat Mayom Floating Market.",
       th: "ล่องคลองไปสวนกล้วยไม้ลุงนิยม ที่นักท่องเที่ยวต่างชาติชอบมาก แล้วเดินเล่นตลาดน้ำคลองลัดมะยม",

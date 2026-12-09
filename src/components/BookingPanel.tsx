@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { Calendar, Check, MapPin, Minus, Phone, Plus, Send, Ship, Users } from "lucide-react";
+import { Calendar, Check, Clock, MapPin, Minus, Phone, Plus, Send, Ship, Users } from "lucide-react";
 import { useBooking } from "./BookingProvider";
 import { Reveal, Swap } from "./Motion";
 import {
@@ -23,7 +23,7 @@ import type { Locale } from "@/lib/i18n";
 
 export interface BookingPanelProps {
   lang: Locale;
-  tours: { id: string; title: string; summary: string; price: number; image: string; fixedPickups?: string[]; unit?: string; departures?: string[]; included?: number; extra?: number; max?: number; open?: boolean; days?: number[]; confirm?: string }[];
+  tours: { id: string; title: string; summary: string; hours?: string; price: number; image: string; fixedPickups?: string[]; unit?: string; departures?: string[]; included?: number; extra?: number; max?: number; open?: boolean; days?: number[]; confirm?: string }[];
   pickups: { id: string; name: string; hint: string; courseOnly?: boolean; deposit?: boolean }[];
   boats: { max: number; name: string; image: string }[];
   /** Place a private boat can stop at for free on request. */
@@ -179,7 +179,12 @@ export default function BookingPanel({ lang, tours, pickups, boats, extraStop, c
                       />
                       <span className="min-w-0">
                         <span className="block font-medium leading-snug">{t.title}</span>
-                        <span className="text-sm text-muted">{t.summary}</span>
+                        <span className="block text-sm text-muted">{t.summary}</span>
+                        {t.hours && (
+                          <span className="mt-0.5 flex items-center gap-1 text-sm text-muted">
+                            <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden /> {t.hours}
+                          </span>
+                        )}
                       </span>
                     </span>
                     <span className="whitespace-nowrap font-semibold text-brand-dark">{formatBaht(t.price)}</span>

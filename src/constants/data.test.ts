@@ -22,7 +22,7 @@ describe("fleet", () => {
 describe("courses", () => {
   it("has the join tour and seven routes with their prices", () => {
     expect(courses.map((c) => c.no)).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
-    expect(courses.flatMap((c) => c.options.map((o) => o.price))).toEqual([500, 2400, 2200, 1600, 2000, 2400, 6000, 5000]);
+    expect(courses.flatMap((c) => c.options.map((o) => o.price))).toEqual([600, 2400, 2200, 1600, 2000, 2400, 6000, 5000]);
   });
 
   it("has a real-map line from every pier", () => {

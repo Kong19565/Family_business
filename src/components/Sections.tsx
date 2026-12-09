@@ -4,6 +4,7 @@ import {
   ArrowRight,
   CalendarCheck,
   Check,
+  Clock,
   ExternalLink,
   ListChecks,
   MapPin,
@@ -153,6 +154,11 @@ export function Tours({ lang, dict }: Props) {
               <div className="flex flex-1 flex-col p-5 md:p-6">
                 <h3 className="text-lg font-semibold leading-snug">{pick(t.title, lang)}</h3>
                 <p className="mt-1.5 line-clamp-2 text-muted">{pick(t.description, lang)}</p>
+                {t.hours && (
+                  <p className="mt-2 flex items-center gap-1.5 text-sm text-muted">
+                    <Clock className="h-4 w-4 shrink-0 text-gold" aria-hidden /> {pick(t.hours, lang)}
+                  </p>
+                )}
                 <div className="mt-auto pt-4">
                   <p className="text-2xl font-semibold text-brand-dark">
                     {t.options.length > 1 && <span className="text-sm font-normal text-muted">{dict.tours.from} </span>}

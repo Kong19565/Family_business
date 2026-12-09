@@ -15,6 +15,7 @@ export function panelProps(lang: Locale, dict: Dictionary): BookingPanelProps {
         id: o.id,
         title: `${c.no ? `${c.no}. ` : ""}${pick(c.title, lang)}${o.label ? ` (${pick(o.label, lang)})` : ""}`,
         summary: pick(c.summary, lang),
+        hours: c.hours ? pick(c.hours, lang) : undefined,
         price: o.price,
         image: c.image,
         fixedPickups: c.starts && (c.starts.length === 1 || c.lockStarts) ? c.starts : undefined,
