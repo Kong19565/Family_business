@@ -12,6 +12,7 @@ import {
   formatBaht,
   formatDate,
   isFutureOrToday,
+  isOnDays,
   todayIso,
   tripPrice,
   whatsappLink,
@@ -22,9 +23,11 @@ import type { Locale } from "@/lib/i18n";
 
 export interface BookingPanelProps {
   lang: Locale;
-  tours: { id: string; title: string; summary: string; price: number; image: string; fixedPickups?: string[]; unit?: string; departures?: string[]; included?: number; extra?: number; max?: number; confirm?: string }[];
+  tours: { id: string; title: string; summary: string; price: number; image: string; fixedPickups?: string[]; unit?: string; departures?: string[]; included?: number; extra?: number; max?: number; open?: boolean; days?: number[]; confirm?: string }[];
   pickups: { id: string; name: string; hint: string; courseOnly?: boolean; deposit?: boolean }[];
   boats: { max: number; name: string; image: string }[];
+  /** Place a private boat can stop at for free on request. */
+  extraStop: string;
   contact: { lineUrl: string; whatsappUrl: string; phoneHref: string };
   text: {
     eyebrow: string;
@@ -50,6 +53,9 @@ export interface BookingPanelProps {
     copied: string;
     copyFailed: string;
     pickDate: string;
+    offDay: string;
+    addStop: string;
+    addStopHint: string;
     pickTour: string;
     tooMany: string;
     decrease: string;
@@ -60,13 +66,14 @@ export interface BookingPanelProps {
 
 type Copy = { state: "copied" | "failed"; message: string } | null;
 
-export default function BookingPanel({ lang, tours, pickups, boats, contact, text }: BookingPanelProps) {
+export default function BookingPanel({ lang, tours, pickups, boats, extraStop, contact, text }: BookingPanelProps) {
   const { tourId, setTourId, pickupId, setPickupId } = useBooking();
   const [date, setDate] = useState("");
   const [guests, setGuests] = useState(2);
   const [name, setName] = useState("");
   const [error, setError] = useState("");
   const [departureId, setDepartureId] = useState("");
+  const [wantsStop, setWantsStop] = useState(false);
   const [copy, setCopy] = useState<Copy>(null);
   const dateRef = useRef<HTMLInputElement>(null);
 
@@ -77,10 +84,17 @@ export default function BookingPanel({ lang, tours, pickups, boats, contact, tex
   const perUnit = tour?.unit ?? text.perTrip;
   const departure = tour?.departures ? (tour.departures.includes(departureId) ? departureId : tour.departures[0]) : undefined;
   const maxGuests = tour?.max ?? MAX_GUESTS;
-  const tooMany = guests > maxGuests;
+  // An open course has no "more than max" step; its counter just stops at max.
+  const overflow = !tour?.open;
+  const tooMany = overflow && guests > maxGuests;
+  const atLimit = tooMany || (!overflow && guests >= maxGuests);
+  // A reminder only: public holidays are also running days.
+  const offDay = Boolean(tour?.days && isFutureOrToday(date) && !isOnDays(date, tour.days));
   const guestsLabel = tooMany ? `${maxGuests}+` : String(guests);
   // A join tour shares one boat, so there is nothing to suggest.
   const boat = tooMany || tour?.departures ? undefined : boats.find((b) => guests <= b.max);
+  // Private boats only; a join tour keeps its set route.
+  const canAddStop = Boolean(tour && !tour.departures);
   const dateLabel = date ? formatDate(date, lang) : "—";
   const total = tour && !tooMany ? tripPrice(tour.price, guests, tour.included, tour.extra) : null;
   const priceLabel = total === null ? "—" : formatBaht(total);
@@ -97,6 +111,7 @@ export default function BookingPanel({ lang, tours, pickups, boats, contact, tex
         boat: boat?.name,
         deposit: depositLabel,
         departure,
+        extra: canAddStop && wantsStop ? extraStop : undefined,
       });
 
   function validate(): boolean {
@@ -201,6 +216,11 @@ export default function BookingPanel({ lang, tours, pickups, boats, contact, tex
                     {error}
                   </p>
                 )}
+                {!dateInvalid && offDay && (
+                  <p role="status" className="mt-2 text-sm font-medium text-amber-800">
+                    {text.offDay}
+                  </p>
+                )}
               </div>
 
               <div>
@@ -212,7 +232,7 @@ export default function BookingPanel({ lang, tours, pickups, boats, contact, tex
                     type="button"
                     aria-label={text.decrease}
                     disabled={guests <= 1}
-                    onClick={() => setGuests((g) => clampGuests(g - 1, maxGuests))}
+                    onClick={() => setGuests((g) => clampGuests(g - 1, maxGuests, overflow))}
                     className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-line bg-white hover:bg-sand disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <Minus className="h-5 w-5" aria-hidden />
@@ -223,8 +243,8 @@ export default function BookingPanel({ lang, tours, pickups, boats, contact, tex
                   <button
                     type="button"
                     aria-label={text.increase}
-                    disabled={tooMany}
-                    onClick={() => setGuests((g) => clampGuests(g + 1, maxGuests))}
+                    disabled={atLimit}
+                    onClick={() => setGuests((g) => clampGuests(g + 1, maxGuests, overflow))}
                     className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border border-line bg-white hover:bg-sand disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <Plus className="h-5 w-5" aria-hidden />
@@ -278,6 +298,21 @@ export default function BookingPanel({ lang, tours, pickups, boats, contact, tex
               </div>
               {pickup && <p className="mt-2 text-sm text-muted">{pickup.hint}</p>}
             </fieldset>
+
+            {canAddStop && (
+              <label className="flex cursor-pointer items-start gap-3 rounded-md border border-line p-3 transition-colors hover:bg-sand/50 focus-within:outline-2 focus-within:outline-accent">
+                <input
+                  type="checkbox"
+                  checked={wantsStop}
+                  onChange={(e) => setWantsStop(e.target.checked)}
+                  className="mt-1 h-4 w-4 shrink-0 accent-brand"
+                />
+                <span>
+                  <span className="block font-medium">{text.addStop}</span>
+                  <span className="text-sm text-muted">{text.addStopHint}</span>
+                </span>
+              </label>
+            )}
 
             <div>
               <label htmlFor="name" className="mb-2 block text-sm font-medium text-muted">

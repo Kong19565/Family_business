@@ -24,7 +24,6 @@ export const mapPiers = {
   "talat-phlu": { at: [13.72244, 100.47712] as [number, number] },
   wutthakat: { at: [13.71302, 100.4689] as [number, number] },
   kalaya: { at: [13.74096, 100.4922] as [number, number] },
-  poomjai: { at: [13.69152, 100.46645] as [number, number] },
   maiyainui: { at: [13.71193, 100.46861] as [number, number] },
 };
 export type PierId = keyof typeof mapPiers;
@@ -51,6 +50,8 @@ export interface Course {
   /** Set times for a shared boat; hides the boat suggestion. */
   departures?: string[];
   duration?: Bilingual;
+  /** Days the trip runs, 0 = Sunday … 6 = Saturday. Other days get a reminder, not a block, since public holidays also count. */
+  days?: number[];
   /** Numbered stops shown on both maps. */
   stops: PlaceId[];
   /** Waypoints for the diagram, when the path passes more than the stops. */
@@ -59,7 +60,16 @@ export interface Course {
   loop?: boolean;
   highlights: Bilingual<string[]>;
   /** Replaces the standard rule of 5 guests, then 100 baht each, up to 10. */
-  pricing?: { included: number; extra: number; max: number; label: Bilingual; extraValue: Bilingual; confirm: Bilingual };
+  pricing?: {
+    included: number;
+    extra: number;
+    max: number;
+    /** No real limit: `max` only caps the counter, with no "more than max" step. */
+    open?: boolean;
+    label: Bilingual;
+    extraValue: Bilingual;
+    confirm: Bilingual;
+  };
   /** Bookable price options, per boat for up to 5 guests. */
   options: { id: string; label?: Bilingual; price: number }[];
 }
@@ -93,6 +103,7 @@ export const courses: Course[] = [
       extra: 500,
       // No real limit on a join tour; 99 only keeps the guest counter to two digits.
       max: 99,
+      open: true,
       label: { en: "Price per person", th: "ราคาต่อคน" },
       extraValue: { en: "฿500 each", th: "คนละ ฿500" },
       confirm: {
@@ -107,30 +118,8 @@ export const courses: Course[] = [
     options: [{ id: "join-tour", price: 500 }],
   },
   {
-    id: "route-1",
-    no: 1,
-    title: { en: "Poomjai Garden & Wat Paknam", th: "ภูมิใจการ์เด้น - วัดปากน้ำ" },
-    summary: { en: "40 min to 1 hour", th: "40 นาที ถึง 1 ชั่วโมง" },
-    duration: { en: "40 min to 1 hour", th: "40 นาที ถึง 1 ชั่วโมง" },
-    starts: ["poomjai"],
-    description: {
-      en: "Board at Poomjai Garden and end at Wat Paknam, or pass the Great Buddha for photos and return to the garden.",
-      th: "ขึ้นเรือที่ภูมิใจการ์เด้น แล้วไปส่งจบที่วัดปากน้ำ หรือผ่านถ่ายรูปวัดปากน้ำแล้วกลับมาที่เดิม",
-    },
-    image: "/images/gallery_3.jpg",
-    stops: ["paknam"],
-    highlights: {
-      en: ["Board at Poomjai Garden", "Along Khlong Bang Khun Thian and Khlong Dan, passing Wat Ratchaorasaram, Wat Nang Nong, Wat Nang, Wat Mai Yai Nui and Wat Nang Chi", "End at Wat Paknam, or pass it for photos and return to Poomjai Garden (about 1 hour)"],
-      th: ["ขึ้นเรือที่ภูมิใจการ์เด้น", "ล่องคลองบางขุนเทียนต่อคลองด่าน ผ่านวัดราชโอรสาราม วัดนางนอง วัดหนัง วัดใหม่ยายนุ้ย และวัดนางชี", "ไปส่งจบที่วัดปากน้ำ หรือผ่านถ่ายรูปวัดปากน้ำแล้วกลับที่เดิม (ประมาณ 1 ชั่วโมง)"],
-    },
-    options: [
-      { id: "route-1", label: { en: "no stop", th: "ไม่แวะ" }, price: 1200 },
-      { id: "route-1-stop", label: { en: "30-min temple stop", th: "แวะวัด 30 นาที" }, price: 1800 },
-    ],
-  },
-  {
     id: "route-2",
-    no: 2,
+    no: 1,
     title: { en: "Wat Paknam & Artist House", th: "วัดปากน้ำ + บ้านศิลปินคลองบางหลวง" },
     summary: { en: "Wat Paknam · Artist House", th: "วัดปากน้ำ · บ้านศิลปิน" },
     duration: { en: "About 2 hours", th: "ประมาณ 2 ชั่วโมง" },
@@ -148,7 +137,7 @@ export const courses: Course[] = [
   },
   {
     id: "route-3",
-    no: 3,
+    no: 2,
     title: { en: "Wat Arun & Wat Paknam", th: "วัดอรุณ + วัดปากน้ำ" },
     summary: { en: "Wat Paknam · Wat Arun", th: "วัดปากน้ำ · วัดอรุณ" },
     duration: { en: "About 1 hour 40 minutes", th: "ประมาณ 1 ชั่วโมง 40 นาที" },
@@ -166,7 +155,7 @@ export const courses: Course[] = [
   },
   {
     id: "route-4",
-    no: 4,
+    no: 3,
     title: { en: "Wat Arun", th: "วัดอรุณ" },
     summary: { en: "Wat Arun", th: "วัดอรุณ" },
     duration: { en: "About 1 hour", th: "ประมาณ 1 ชั่วโมง" },
@@ -181,7 +170,7 @@ export const courses: Course[] = [
   },
   {
     id: "route-5",
-    no: 5,
+    no: 4,
     title: { en: "ICONSIAM", th: "ไอคอนสยาม" },
     summary: { en: "ICONSIAM", th: "ไอคอนสยาม" },
     duration: { en: "1 to 1.5 hours (the river lock can cause delays)", th: "1 ชั่วโมง ถึง 1 ชั่วโมง 30 นาที (อาจติดประตูกั้นน้ำ)" },
@@ -196,7 +185,7 @@ export const courses: Course[] = [
   },
   {
     id: "route-6",
-    no: 6,
+    no: 5,
     title: { en: "Around Bang Khun Thian Island", th: "เที่ยวรอบเกาะบางขุนเทียน" },
     summary: { en: "Wat Ratchaorasaram · Wat Sai Market", th: "วัดราชโอรส · ตลาดน้ำวัดไทร" },
     duration: { en: "About 2 hours", th: "ประมาณ 2 ชั่วโมง" },
@@ -226,7 +215,7 @@ export const courses: Course[] = [
   },
   {
     id: "route-7",
-    no: 7,
+    no: 6,
     title: { en: "6-Hour Sai Mu Merit Charter", th: "เหมาทัวร์สายมู 6 ชั่วโมง" },
     summary: { en: "6 hours · 4 temples and markets", th: "6 ชั่วโมง · วัดและตลาดเก่า" },
     duration: { en: "6 hours, starting 8:30 to 9:00", th: "6 ชั่วโมง เริ่ม 8:30 ถึง 9:00 น." },
@@ -270,7 +259,7 @@ export const courses: Course[] = [
   },
   {
     id: "route-8",
-    no: 8,
+    no: 7,
     title: { en: "Khlong Lat Mayom Floating Market", th: "ตลาดน้ำคลองลัดมะยม" },
     summary: { en: "4 hours · weekends and public holidays", th: "4 ชั่วโมง · เสาร์ อาทิตย์ และวันนักขัตฤกษ์" },
     duration: { en: "About 4 hours", th: "ประมาณ 4 ชั่วโมง" },
@@ -280,8 +269,11 @@ export const courses: Course[] = [
     },
     image: "/images/gallery_4.jpg",
     video: { src: "/videos/ladmayom.mp4", poster: "/videos/ladmayom.jpg" },
+    // The floating market opens at weekends and on public holidays.
+    days: [0, 6],
     starts: ["talat-phlu", "wutthakat"],
-    stops: ["paknam", "watko", "orchid", "ladmayom"],    pricing: {
+    stops: ["paknam", "watko", "orchid", "ladmayom"],
+    pricing: {
       included: 5,
       extra: 1000,
       max: 10,

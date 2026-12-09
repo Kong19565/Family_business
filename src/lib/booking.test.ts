@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildMessage, clampGuests, depositAmount, formatBaht, formatDate, isFutureOrToday, suggestBoat, tripPrice, whatsappLink } from "./booking";
+import { buildMessage, clampGuests, depositAmount, formatBaht, formatDate, isFutureOrToday, isOnDays, suggestBoat, tripPrice, whatsappLink } from "./booking";
 import { switchLocalePath } from "./i18n";
 import { fleet } from "@/constants/data";
 import { boatBySize } from "@/constants/site";
@@ -8,8 +8,9 @@ import th from "@/dictionaries/th.json";
 
 describe("suggestBoat", () => {
   it("picks the smallest boat that fits", () => {
-    expect(suggestBoat(2)?.en).toBe("Eco Electric Boat");
-    expect(suggestBoat(7)?.en).toBe("Classic Small Boat");
+    expect(suggestBoat(2)?.en).toBe("Classic Small Boat");
+    expect(suggestBoat(8)?.en).toBe("Classic Small Boat");
+    expect(suggestBoat(9)?.en).toBe("Vintage Taxi Boat");
     expect(suggestBoat(10)?.en).toBe("Vintage Taxi Boat");
   });
   it("returns null above the max", () => {
@@ -27,6 +28,23 @@ describe("clampGuests", () => {
     expect(clampGuests(5)).toBe(5);
     expect(clampGuests(99)).toBe(11);
     expect(clampGuests(NaN)).toBe(2);
+  });
+  it("stops at max when there is no 'more than' step", () => {
+    expect(clampGuests(99, 99, false)).toBe(99);
+    expect(clampGuests(100, 99, false)).toBe(99);
+    expect(clampGuests(100, 99)).toBe(100);
+  });
+});
+
+describe("isOnDays", () => {
+  const weekend = [0, 6];
+  it("matches weekends", () => {
+    expect(isOnDays("2026-12-19", weekend)).toBe(true); // Saturday
+    expect(isOnDays("2026-12-20", weekend)).toBe(true); // Sunday
+  });
+  it("rejects weekdays and bad input", () => {
+    expect(isOnDays("2026-12-14", weekend)).toBe(false); // Monday
+    expect(isOnDays("", weekend)).toBe(false);
   });
 });
 
@@ -89,6 +107,11 @@ describe("buildMessage / whatsappLink", () => {
     expect(msg).toContain("2026-12-01");
     expect(msg).toContain("4 (Eco Electric Boat)");
     expect(msg).toContain("Name: Anna");
+    expect(msg).not.toContain(en.booking.message.extra);
+  });
+  it("adds the extra stop when asked for", () => {
+    const withStop = buildMessage({ labels: en.booking.message, tour: "Wat Arun", date: "—", guests: 2, pickup: "Talat Phlu Pier", price: "฿1,600", extra: "Poomjai Garden" });
+    expect(withStop).toContain("Extra stop: Poomjai Garden");
   });
   it("omits the name line when empty", () => {
     expect(buildMessage({ labels: en.booking.message, tour: "x", date: "d", guests: 1, pickup: "p", price: "p" })).not.toContain("Name:");

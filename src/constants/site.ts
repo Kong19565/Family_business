@@ -52,12 +52,6 @@ export const pickups: { id: string; name: Bilingual; hint: Bilingual; map?: stri
     courseOnly: true,
   },
   {
-    id: "poomjai",
-    name: { en: "Poomjai Garden", th: "ภูมิใจการ์เด้น" },
-    hint: { en: "Route 1 starts here", th: "เส้นทาง 1 เริ่มที่นี่" },
-    courseOnly: true,
-  },
-  {
     id: "other",
     name: { en: "Not sure yet", th: "ยังไม่แน่ใจ" },
     hint: { en: "We'll help you choose. Piers other than Talat Phlu and Wutthakat need a 60% deposit", th: "เราช่วยแนะนำให้ ท่าอื่นนอกจากตลาดพลูและวุฒากาศต้องมัดจำ 60% ของค่าเรือ" },
@@ -66,9 +60,9 @@ export const pickups: { id: string; name: Bilingual; hint: Bilingual; map?: stri
 
 /** Smallest boat that fits the group. Names match `fleet` in data.ts. */
 export const boatBySize: { max: number; name: Bilingual }[] = [
-  { max: 6, name: { en: "Eco Electric Boat", th: "เรือไฟฟ้าอีโก้" } },
   { max: 8, name: { en: "Classic Small Boat", th: "เรือพายไม้ดั้งเดิม" } },
-  { max: 12, name: { en: "Vintage Taxi Boat", th: "เรือแท็กซี่วินเทจ" } },
+  { max: 10, name: { en: "Vintage Taxi Boat", th: "เรือแท็กซี่วินเทจ" } },
+  { max: 15, name: { en: "Eco Electric Boat", th: "เรือไฟฟ้าอีโก้" } },
   { max: 20, name: { en: "Grand Longtail Boat", th: "เรือหางยาวแกรนด์" } },
   { max: 25, name: { en: "Express Canal Boat", th: "เรือด่วนพิเศษ" } },
 ];

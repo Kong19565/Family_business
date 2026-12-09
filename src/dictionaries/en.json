@@ -10,7 +10,7 @@
     "subtitle": "Temples, old teak houses and local life. Only your group on board.",
     "cta": "Choose a tour",
     "cta2": "Chat on LINE",
-    "facts": ["Private boat, your group only", "Join tour ฿500 per person · Private boats from ฿1,200", "08:00 – 18:00, other times on request", "Accident insurance and life jackets for everyone"]
+    "facts": ["Private boat, your group only", "Join tour ฿500 per person · Private boats from ฿1,600", "08:00 – 18:00, other times on request", "Accident insurance and life jackets for everyone"]
   },
   "steps": {
     "eyebrow": "How it works",
@@ -32,6 +32,7 @@
     "route": "See map"
   },
   "tour": {
+    "addStop": "Free stop at Poomjai Garden on request, about 30 minutes or as long as you like",
     "notFound": "Tour not found",
     "back": "All tours",
     "price": "Price per boat (up to 5)",
@@ -72,6 +73,9 @@
     "copied": "Copied. Paste it in LINE.",
     "copyFailed": "Could not copy. Please copy the message below.",
     "pickDate": "Please choose today or a later date",
+    "offDay": "This date is not a weekend. This tour runs on Saturdays, Sundays and public holidays only. If it is a public holiday, go ahead and book.",
+    "addStop": "Stop at Poomjai Garden (no extra charge)",
+    "addStopHint": "About 30 minutes, or as long as you like",
     "pickTour": "Please choose a tour",
     "tooMany": "More than {max} guests? Message us for a custom plan.",
     "decrease": "Fewer guests",
@@ -85,7 +89,8 @@
       "name": "Name",
       "price": "Price",
       "deposit": "60% deposit",
-      "departure": "Boat time"
+      "departure": "Boat time",
+      "extra": "Extra stop"
     }
   },
   "meeting": { "eyebrow": "Meeting points", "title": "Where we meet", "map": "Open in Google Maps" },

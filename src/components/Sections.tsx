@@ -51,7 +51,7 @@ export function Hero({ lang, dict }: Props) {
     <section className="relative isolate overflow-hidden md:text-white">
       {/* Phones: whole photo above the text, so the boat and Buddha both show. Larger screens: full-bleed. */}
       <div className="relative aspect-video overflow-hidden md:absolute md:inset-0 md:-z-10 md:aspect-auto">
-        <Image src={heroImage} alt="" fill priority sizes="100vw" className="ken-burns object-cover" />
+        <Image src={heroImage} alt="" fill loading="eager" fetchPriority="high" sizes="100vw" className="ken-burns object-cover" />
         <div className="absolute inset-0 hidden bg-gradient-to-r from-black/75 via-black/35 to-transparent md:block" />
         <div className="absolute inset-x-0 bottom-0 hidden h-1/3 bg-gradient-to-t from-black/50 to-transparent md:block" />
       </div>
@@ -103,7 +103,7 @@ export function Steps({ dict }: Props) {
               <StaggerItem
                 as="li"
                 key={s.title}
-                className="lift flex items-center gap-4 rounded-lg border border-line bg-white p-4 md:block md:p-7"
+                className="lift flex items-center gap-4 rounded-lg border border-line hover:border-gold bg-white p-4 md:block md:p-7"
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-gold/60 text-accent">
                   <Icon className="h-5 w-5" aria-hidden />
@@ -133,11 +133,11 @@ export function Tours({ lang, dict }: Props) {
             <StaggerItem
               as="article"
               key={t.id}
-              className={`lift flex flex-col overflow-hidden rounded-lg border border-line bg-background ${t.no === 0 ? "border-gold md:col-span-2 lg:col-span-6" : t.no >= 7 ? "lg:col-span-3" : "lg:col-span-2"}`}
+              className={`lift flex flex-col overflow-hidden rounded-lg border bg-background hover:border-gold ${t.no === 0 ? "border-gold md:col-span-2 lg:col-span-6" : `border-line ${t.no >= 4 ? "lg:col-span-3" : "lg:col-span-2"}`}`}
             >
               <Link
                 href={`/${lang}/tours/${t.id}`}
-                className={`relative block aspect-[16/10] overflow-hidden ${t.no === 0 ? "md:aspect-[21/9] lg:aspect-[4/1]" : t.no >= 7 ? "lg:aspect-[16/9]" : ""}`}
+                className={`relative block aspect-[16/10] overflow-hidden ${t.no === 0 ? "md:aspect-[21/9] lg:aspect-[4/1]" : t.no >= 4 ? "lg:aspect-[16/9]" : ""}`}
               >
                 <Image
                   src={t.image}
@@ -192,7 +192,7 @@ export function Boats({ lang, dict }: Props) {
             <StaggerItem
               as="li"
               key={b.name.en}
-              className="lift w-60 shrink-0 snap-start overflow-hidden rounded-lg border border-line bg-white sm:w-auto"
+              className="lift w-60 shrink-0 snap-start overflow-hidden rounded-lg border border-line hover:border-gold bg-white sm:w-auto"
             >
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image src={b.image} alt={pick(b.name, lang)} fill sizes="(min-width:1024px) 20vw, 240px" className="zoom object-cover" />

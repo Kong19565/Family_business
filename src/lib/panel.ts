@@ -1,5 +1,5 @@
 import { fleet } from "@/constants/data";
-import { courses } from "@/constants/courses";
+import { courses, places } from "@/constants/courses";
 import { boatBySize, contact, ownerPhone, pickups } from "@/constants/site";
 import { pick, type Locale } from "./i18n";
 import type { Dictionary } from "@/dictionaries/dictionaries";
@@ -23,6 +23,8 @@ export function panelProps(lang: Locale, dict: Dictionary): BookingPanelProps {
         included: c.pricing?.included,
         extra: c.pricing?.extra,
         max: c.pricing?.max,
+        open: c.pricing?.open,
+        days: c.days,
         confirm: c.pricing ? pick(c.pricing.confirm, lang) : undefined,
       })),
     ),
@@ -32,6 +34,7 @@ export function panelProps(lang: Locale, dict: Dictionary): BookingPanelProps {
       name: pick(b.name, lang),
       image: fleet.find((f) => f.name.en === b.name.en)?.image ?? "",
     })),
+    extraStop: pick(places.poomjai.name, lang),
     contact: {
       lineUrl: contact.line.url,
       whatsappUrl: contact.whatsapp.url,

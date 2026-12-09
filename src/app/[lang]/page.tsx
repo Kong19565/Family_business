@@ -16,7 +16,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   const p = { lang, dict };
 
   return (
-    <BookingProvider initialTourId="route-1">
+    <BookingProvider initialTourId="route-2">
       <Navbar {...p} />
       <main>
         <Hero {...p} />

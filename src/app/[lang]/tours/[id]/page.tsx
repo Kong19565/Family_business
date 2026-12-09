@@ -44,7 +44,7 @@ export default async function TourPage({ params }: { params: Promise<{ lang: str
           </Link>
 
           <div className="relative mt-1 aspect-[16/10] overflow-hidden rounded-lg md:aspect-[21/9]">
-            <Image src={course.image} alt={pick(course.title, lang)} fill priority sizes="(min-width:1152px) 1152px, 100vw" className="ken-burns object-cover" />
+            <Image src={course.image} alt={pick(course.title, lang)} fill loading="eager" fetchPriority="high" sizes="(min-width:1152px) 1152px, 100vw" className="ken-burns object-cover" />
           </div>
 
           <p className="eyebrow mt-6">{course.tag ? pick(course.tag, lang) : `${dict.tours.route_no} ${course.no}`}</p>
@@ -117,6 +117,14 @@ export default async function TourPage({ params }: { params: Promise<{ lang: str
                     {x}
                   </li>
                 ))}
+                {!course.departures && (
+                  <li className="flex items-center gap-3">
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gold/60 text-accent">
+                      <Check className="h-4 w-4" aria-hidden />
+                    </span>
+                    {dict.tour.addStop}
+                  </li>
+                )}
               </ul>
               <BookTourButton tourId={course.options[0].id} className="btn btn-primary mt-7 w-full">
                 {dict.tour.book}
