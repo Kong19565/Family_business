@@ -38,6 +38,8 @@ export interface Course {
   summary: Bilingual;
   description: Bilingual;
   image: string;
+  /** A short silent clip from a real trip, portrait. */
+  video?: { src: string; poster: string };
   /** Fixed starting pier(s); otherwise the customer picks from `pierIds`. */
   starts?: PierId[];
   /** True when no other pier can be requested for this course. */
@@ -89,17 +91,18 @@ export const courses: Course[] = [
     pricing: {
       included: 1,
       extra: 500,
-      max: 10,
+      // No real limit on a join tour; 99 only keeps the guest counter to two digits.
+      max: 99,
       label: { en: "Price per person", th: "ราคาต่อคน" },
       extraValue: { en: "฿500 each", th: "คนละ ฿500" },
       confirm: {
-        en: "Runs daily. The boat leaves once at least 4 guests have booked that time. We confirm the day, boat time and seats in the chat.",
-        th: "มีทุกวัน เรือออกเมื่อมีผู้โดยสารรวมอย่างน้อย 4 คนต่อรอบ เราจะยืนยันวัน รอบเรือ และที่นั่งในแชท",
+        en: "Runs daily. The boat leaves once at least 4 guests have booked that time. Groups of more than 15 please book ahead. We confirm the day, boat time and seats in the chat.",
+        th: "มีทุกวัน เรือออกเมื่อมีผู้โดยสารรวมอย่างน้อย 4 คนต่อรอบ กลุ่มเกิน 15 คนกรุณาจองล่วงหน้า เราจะยืนยันวัน รอบเรือ และที่นั่งในแชท",
       },
     },
     highlights: {
-      en: ["Runs daily, at least 4 guests per boat", "Board at Wutthakat Pier or Wat Mai Yai Nui", "Wat Nang Chi, about 20 minutes", "Wat Paknam Phasi Charoen, about 20 minutes", "Khlong Bang Luang Floating Market, about 20 minutes", "Talat Phlu Market, about 20 minutes, then back to where you boarded"],
-      th: ["มีทุกวัน ขั้นต่ำ 4 คนต่อรอบ", "ขึ้นเรือที่ท่าเรือวุฒากาศ หรือวัดใหม่ยายนุ้ย", "วัดนางชี ประมาณ 20 นาที", "วัดปากน้ำภาษีเจริญ ประมาณ 20 นาที", "ตลาดน้ำคลองบางหลวง ประมาณ 20 นาที", "ตลาดพลู ประมาณ 20 นาที แล้วกลับที่เดิม"],
+      en: ["Runs daily, at least 4 guests per boat", "Any group size, groups of more than 15 book ahead", "Board at Wutthakat Pier or Wat Mai Yai Nui", "Wat Nang Chi, about 20 minutes", "Wat Paknam Phasi Charoen, about 20 minutes", "Khlong Bang Luang Floating Market, about 20 minutes", "Talat Phlu Market, about 20 minutes, then back to where you boarded"],
+      th: ["มีทุกวัน ขั้นต่ำ 4 คนต่อรอบ", "รับได้ไม่จำกัด กลุ่มเกิน 15 คนจองล่วงหน้า", "ขึ้นเรือที่ท่าเรือวุฒากาศ หรือวัดใหม่ยายนุ้ย", "วัดนางชี ประมาณ 20 นาที", "วัดปากน้ำภาษีเจริญ ประมาณ 20 นาที", "ตลาดน้ำคลองบางหลวง ประมาณ 20 นาที", "ตลาดพลู ประมาณ 20 นาที แล้วกลับที่เดิม"],
     },
     options: [{ id: "join-tour", price: 500 }],
   },
@@ -276,6 +279,7 @@ export const courses: Course[] = [
       th: "ล่องคลองไปสวนกล้วยไม้ลุงนิยม ที่นักท่องเที่ยวต่างชาติชอบมาก แล้วเดินเล่นตลาดน้ำคลองลัดมะยม",
     },
     image: "/images/gallery_4.jpg",
+    video: { src: "/videos/ladmayom.mp4", poster: "/videos/ladmayom.jpg" },
     starts: ["talat-phlu", "wutthakat"],
     stops: ["paknam", "watko", "orchid", "ladmayom"],    pricing: {
       included: 5,

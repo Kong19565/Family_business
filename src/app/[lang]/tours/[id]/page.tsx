@@ -93,6 +93,20 @@ export default async function TourPage({ params }: { params: Promise<{ lang: str
               </Stagger>
             </section>
             <section aria-labelledby="included">
+              {course.video && (
+                <figure className="mb-10">
+                  <video
+                    src={course.video.src}
+                    poster={course.video.poster}
+                    controls
+                    muted
+                    playsInline
+                    preload="none"
+                    className="aspect-[9/16] w-full max-w-72 rounded-lg bg-sand object-cover"
+                  />
+                  <figcaption className="mt-2 text-sm text-muted">{dict.tour.video}</figcaption>
+                </figure>
+              )}
               <h2 id="included" className="text-2xl">{dict.tour.included}</h2>
               <ul className="mt-6 space-y-3">
                 {included[lang].map((x) => (
